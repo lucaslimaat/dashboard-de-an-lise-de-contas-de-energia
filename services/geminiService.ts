@@ -1,6 +1,12 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { BillDetails } from '../types';
 
+if (!process.env.API_KEY) {
+    throw new Error("API_KEY environment variable not set");
+}
+
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
 const billSchema = {
   type: Type.OBJECT,
   properties: {
@@ -37,11 +43,6 @@ const fileToGenerativePart = async (file: File) => {
 
 
 export const extractBillDataFromImage = async (imageFile: File): Promise<BillDetails> => {
-    if (!process.env.API_KEY) {
-        throw new Error("API_KEY environment variable not set");
-    }
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
     const model = 'gemini-2.5-flash';
     const prompt = `Contexto: Você é um especialista em analisar contas de energia elétrica do Brasil. Sua tarefa é extrair dados de um arquivo (imagem ou PDF) de forma precisa e estruturada.
 
@@ -75,10 +76,8 @@ Analise o arquivo da conta de energia e preencha o schema JSON com os valores co
             },
         });
         
-        const jsonText = response.text.trim();
-        // In case the model wraps the JSON in markdown code fences
-        const cleanJsonText = jsonText.replace(/^```json\s*/, '').replace(/```$/, '');
-        const parsedJson = JSON.parse(cleanJsonText);
+        const jsonText = response.text;
+        const parsedJson = JSON.parse(jsonText);
         return parsedJson as BillDetails;
 
     } catch (error) {

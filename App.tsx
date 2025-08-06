@@ -1,5 +1,6 @@
+
 import React, { useState, useCallback, useEffect } from 'react';
-import { Session } from '@supabase/supabase-js';
+import type { Session } from '@supabase/supabase-js';
 import FileUpload from './components/FileUpload';
 import Dashboard from './components/Dashboard';
 import BillDetailsCard from './components/BillDetailsCard';
@@ -229,7 +230,7 @@ function App() {
       </main>
 
       <footer className="text-center py-4 mt-8">
-        <p className="text-sm text-slate-500 dark:text-slate-400">Powered by GFP</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Powered by Google Gemini API</p>
       </footer>
     </div>
   );

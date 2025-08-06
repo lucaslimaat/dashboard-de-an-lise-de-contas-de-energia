@@ -1,10 +1,18 @@
 
-import { createClient, Session, User } from '@supabase/supabase-js';
+import { createClient, type Session, type User } from '@supabase/supabase-js';
 import { BillData, BillDetails, ProcessingStatus } from '../types';
 
-// As credenciais do Supabase são inseridas diretamente aqui.
-const supabaseUrl = 'https://lpgohuagjekitxhmxkwt.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxwZ29odWFnamVraXR4aG14a3d0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMxMjg4MDMsImV4cCI6MjA2ODcwNDgwM30.psu2TDq1VJYcyyege8hUu1-84Iq3jLdDJZYZPV2JJlQ';
+// As credenciais do Supabase devem ser fornecidas como variáveis de ambiente.
+// Isso é mais seguro e flexível para o deploy.
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_ANON_KEY;
+
+// Verifica se as variáveis de ambiente foram definidas.
+if (!supabaseUrl || !supabaseKey) {
+  // Lança um erro claro se as credenciais não estiverem configuradas.
+  // A aplicação irá parar, evitando comportamentos inesperados.
+  throw new Error("As variáveis de ambiente SUPABASE_URL e SUPABASE_ANON_KEY não foram definidas.");
+}
 
 
 // Tipagem para o cliente Supabase, espelhando a estrutura da tabela 'bills'.
