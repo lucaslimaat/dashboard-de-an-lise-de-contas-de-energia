@@ -4,8 +4,8 @@ import { BillData, BillDetails, ProcessingStatus } from '../types';
 
 // As credenciais do Supabase devem ser fornecidas como variáveis de ambiente.
 // Isso é mais seguro e flexível para o deploy.
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 // Verifica se as variáveis de ambiente foram definidas.
 if (!supabaseUrl || !supabaseKey) {
