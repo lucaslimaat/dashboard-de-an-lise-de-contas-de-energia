@@ -1,0 +1,6 @@
+{
+  "name": "Dashboard de Análise de Contas de Energia",
+  "description": "Uma aplicação para fazer upload e analisar contas de energia, extraindo dados importantes como consumo, custos e energia compensada usando IA. Crie uma conta para salvar e gerenciar suas faturas de forma segura.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}
