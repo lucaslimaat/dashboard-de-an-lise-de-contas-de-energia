@@ -230,7 +230,7 @@ function App() {
       </main>
 
       <footer className="text-center py-4 mt-8">
-        <p className="text-sm text-slate-500 dark:text-slate-400">Powered by Google Gemini API</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Feito por GFP</p>
       </footer>
     </div>
   );
